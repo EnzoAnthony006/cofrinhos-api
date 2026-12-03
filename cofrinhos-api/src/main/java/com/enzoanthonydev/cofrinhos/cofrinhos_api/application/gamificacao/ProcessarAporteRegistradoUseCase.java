@@ -7,6 +7,7 @@ import com.enzoanthonydev.cofrinhos.cofrinhos_api.application.aporte.AporteRegis
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 
@@ -17,15 +18,24 @@ public class ProcessarAporteRegistradoUseCase {
 
     private final PerfilXPRepository perfilXPRepository;
     private final RankingXPRepository rankingXPRepository;
+    private final AportesProcessadosRepository aportesProcessadosRepository;
     private final CalculadoraXPService calculadoraXPService = new CalculadoraXPService();
 
     public ProcessarAporteRegistradoUseCase(PerfilXPRepository perfilXPRepository,
-                                            RankingXPRepository rankingXPRepository) {
+                                            RankingXPRepository rankingXPRepository,
+                                            AportesProcessadosRepository aportesProcessadosRepository) {
         this.perfilXPRepository = perfilXPRepository;
         this.rankingXPRepository = rankingXPRepository;
+        this.aportesProcessadosRepository = aportesProcessadosRepository;
     }
 
+    @Transactional
     public void executar(AporteRegistradoEvent evento) {
+        if (!aportesProcessadosRepository.registrar(evento.aporteId())) {
+            log.info("Aporte {} já processado, ignorando evento duplicado", evento.aporteId());
+            return;
+        }
+
         PerfilXP perfilXP = perfilXPRepository.buscarPorUsuarioId(evento.usuarioId())
                 .orElseGet(() -> PerfilXP.iniciar(evento.usuarioId()));
 
