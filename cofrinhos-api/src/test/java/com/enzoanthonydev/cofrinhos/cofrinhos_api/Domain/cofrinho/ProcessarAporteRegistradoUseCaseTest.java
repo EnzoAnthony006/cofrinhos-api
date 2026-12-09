@@ -112,4 +112,38 @@ class ProcessarAporteRegistradoUseCaseTest {
 
         verify(perfilXPRepository).salvar(any(PerfilXP.class));
     }
+    @Test
+    void naoDeveSomarXpDuasVezesQuandoEventoForRepetido() {
+        UUID usuarioId = UUID.randomUUID();
+        UUID aporteId = UUID.randomUUID();
+        when(aportesProcessadosRepository.registrar(aporteId)).thenReturn(true, false);
+        when(perfilXPRepository.buscarPorUsuarioId(usuarioId)).thenReturn(Optional.empty());
+
+        AporteRegistradoEvent evento = new AporteRegistradoEvent(
+                aporteId, UUID.randomUUID(), usuarioId,
+                new BigDecimal("100"), LocalDateTime.of(2026, 1, 1, 10, 0),
+                StatusCofrinho.ATIVO, CategoriaInvestimento.ECONOMIA
+        );
+
+        ProcessarAporteRegistradoUseCase useCase = useCase();
+        useCase.executar(evento);
+        useCase.executar(evento);
+
+        verify(perfilXPRepository, times(1)).salvar(any(PerfilXP.class));
+        verify(rankingXPRepository, times(1)).atualizarXP(eq(usuarioId), anyInt());
+    }
+
+    @Test
+    void naoDeveTocarEmPerfilNemRankingQuandoAporteJaFoiProcessado() {
+        AporteRegistradoEvent evento = new AporteRegistradoEvent(
+                UUID.randomUUID(), UUID.randomUUID(), UUID.randomUUID(),
+                new BigDecimal("100"), LocalDateTime.of(2026, 1, 1, 10, 0),
+                StatusCofrinho.ATIVO, CategoriaInvestimento.ECONOMIA
+        );
+        when(aportesProcessadosRepository.registrar(evento.aporteId())).thenReturn(false);
+
+        useCase().executar(evento);
+
+        verifyNoInteractions(perfilXPRepository, rankingXPRepository);
+    }
 }
