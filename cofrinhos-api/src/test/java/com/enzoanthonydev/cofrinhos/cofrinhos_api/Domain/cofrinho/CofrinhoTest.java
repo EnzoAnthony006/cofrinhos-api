@@ -101,9 +101,9 @@ class CofrinhoTest {
     @Test
     void reconstruirDeveManterEstadoExato() {
         UUID id = UUID.randomUUID();
-        Cofrinho cofrinho = Cofrinho.reconstruir(id, usuarioId, "Reserva", "descricao",
-                CategoriaInvestimento.RESERVA_EMERGENCIA, Dinheiro.de(new BigDecimal("500")),
-                Dinheiro.de(new BigDecimal("500")), StatusCofrinho.CONCLUIDO);
+        Cofrinho cofrinho = Cofrinho.reconstruir(id, UUID.randomUUID(), "Viagem", "descricao",
+                CategoriaInvestimento.ECONOMIA, Dinheiro.de(new BigDecimal("500")),
+                Dinheiro.de(new BigDecimal("500")), StatusCofrinho.CONCLUIDO, 0L);
 
         assertEquals(id, cofrinho.getId());
         assertEquals(StatusCofrinho.CONCLUIDO, cofrinho.getStatus());
