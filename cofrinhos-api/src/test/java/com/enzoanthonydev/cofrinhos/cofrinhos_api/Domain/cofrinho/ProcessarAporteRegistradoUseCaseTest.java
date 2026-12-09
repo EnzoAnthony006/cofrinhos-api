@@ -9,6 +9,7 @@ import com.enzoanthonydev.cofrinhos.cofrinhos_api.application.gamificacao.Aporte
 import com.enzoanthonydev.cofrinhos.cofrinhos_api.application.gamificacao.PerfilXPRepository;
 import com.enzoanthonydev.cofrinhos.cofrinhos_api.application.gamificacao.ProcessarAporteRegistradoUseCase;
 import com.enzoanthonydev.cofrinhos.cofrinhos_api.application.gamificacao.RankingXPRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -25,9 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
-import static org.mockito.Mockito.doThrow;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class ProcessarAporteRegistradoUseCaseTest {
@@ -43,6 +42,10 @@ class ProcessarAporteRegistradoUseCaseTest {
 
     private ProcessarAporteRegistradoUseCase useCase() {
         return new ProcessarAporteRegistradoUseCase(perfilXPRepository, rankingXPRepository, aportesProcessadosRepository);    }
+    @BeforeEach
+    void configurarPortaDeAportesProcessados() {
+        lenient().when(aportesProcessadosRepository.registrar(any())).thenReturn(true);
+    }
 
     @Test
     void deveIniciarNovoPerfilEDarPrimeiroXpQuandoUsuarioAindaNaoTemPerfil() {
