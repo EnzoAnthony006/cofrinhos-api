@@ -5,6 +5,7 @@ import com.enzoanthonydev.cofrinhos.cofrinhos_api.Domain.StatusCofrinho;
 import com.enzoanthonydev.cofrinhos.cofrinhos_api.Domain.gamificacao.PerfilXP;
 import com.enzoanthonydev.cofrinhos.cofrinhos_api.Domain.gamificacao.Streak;
 import com.enzoanthonydev.cofrinhos.cofrinhos_api.application.aporte.AporteRegistradoEvent;
+import com.enzoanthonydev.cofrinhos.cofrinhos_api.application.gamificacao.AportesProcessadosRepository;
 import com.enzoanthonydev.cofrinhos.cofrinhos_api.application.gamificacao.PerfilXPRepository;
 import com.enzoanthonydev.cofrinhos.cofrinhos_api.application.gamificacao.ProcessarAporteRegistradoUseCase;
 import com.enzoanthonydev.cofrinhos.cofrinhos_api.application.gamificacao.RankingXPRepository;
@@ -36,6 +37,9 @@ class ProcessarAporteRegistradoUseCaseTest {
 
     @Mock
     private RankingXPRepository rankingXPRepository;
+
+    @Mock
+    private AportesProcessadosRepository aportesProcessadosRepository;
 
     private ProcessarAporteRegistradoUseCase useCase() {
         return new ProcessarAporteRegistradoUseCase(perfilXPRepository, rankingXPRepository);
