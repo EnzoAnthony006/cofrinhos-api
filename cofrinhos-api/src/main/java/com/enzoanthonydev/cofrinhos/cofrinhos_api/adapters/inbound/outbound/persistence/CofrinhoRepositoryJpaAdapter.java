@@ -61,7 +61,8 @@ public class CofrinhoRepositoryJpaAdapter implements CofrinhoRepository {
                 entity.getCategoria(),
                 Dinheiro.de(entity.getValorMeta()),
                 Dinheiro.de(entity.getValorAcumulado()),
-                entity.getStatus()
+                entity.getStatus(),
+                entity.getVersao()
         );
     }
 }
