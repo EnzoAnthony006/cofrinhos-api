@@ -47,7 +47,8 @@ public class CofrinhoRepositoryJpaAdapter implements CofrinhoRepository {
                 cofrinho.getCategoria(),
                 cofrinho.getValorMeta().valor(),
                 cofrinho.getValorAcumulado().valor(),
-                cofrinho.getStatus()
+                cofrinho.getStatus(),
+                cofrinho.getVersao()
         );
     }
 

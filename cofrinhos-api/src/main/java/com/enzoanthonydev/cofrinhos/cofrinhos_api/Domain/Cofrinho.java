@@ -15,10 +15,11 @@ public class Cofrinho{
     private final Dinheiro valorMeta;
     private Dinheiro valorAcumulado;
     private StatusCofrinho status;
+    private final Long versao;
 
     private Cofrinho(UUID id, UUID usuarioId, String nome, String descricao,
                      CategoriaInvestimento categoria, Dinheiro valorMeta,
-                     Dinheiro valorAcumulado, StatusCofrinho status) {
+                     Dinheiro valorAcumulado, StatusCofrinho status, Long versao) {
         if (nome == null || nome.isBlank()) {
             throw new IllegalArgumentException("Nome do cofrinho não pode ser vazio");
         }
@@ -36,17 +37,18 @@ public class Cofrinho{
         this.valorMeta = valorMeta;
         this.valorAcumulado = valorAcumulado;
         this.status = status;
+        this.versao = versao;
     }
 
     public static Cofrinho criar(UUID usuarioId, String nome, String descricao,
                                  CategoriaInvestimento categoria, Dinheiro valorMeta) {
         return new Cofrinho(UUID.randomUUID(), usuarioId, nome, descricao,
-                categoria, valorMeta, Dinheiro.zero(), StatusCofrinho.ATIVO);
+                categoria, valorMeta, Dinheiro.zero(), StatusCofrinho.ATIVO, null);
     }
     public static Cofrinho reconstruir(UUID id, UUID usuarioId, String nome, String descricao,
                                        CategoriaInvestimento categoria, Dinheiro valorMeta,
-                                       Dinheiro valorAcumulado, StatusCofrinho status) {
-        return new Cofrinho(id, usuarioId, nome, descricao, categoria, valorMeta, valorAcumulado, status);
+                                       Dinheiro valorAcumulado, StatusCofrinho status, Long versao) {
+        return new Cofrinho(id, usuarioId, nome, descricao, categoria, valorMeta, valorAcumulado, status, versao);
     }
 
     public void arquivar() {
@@ -78,6 +80,7 @@ public class Cofrinho{
     public Dinheiro getValorMeta() { return valorMeta; }
     public Dinheiro getValorAcumulado() { return valorAcumulado; }
     public StatusCofrinho getStatus() { return status; }
+    public Long getVersao() { return versao; }
 
     @Override
     public boolean equals(Object o) {
