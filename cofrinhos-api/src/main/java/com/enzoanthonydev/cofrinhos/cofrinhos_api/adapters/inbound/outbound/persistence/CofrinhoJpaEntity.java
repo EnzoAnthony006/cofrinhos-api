@@ -36,12 +36,16 @@ public class CofrinhoJpaEntity {
     @Column(nullable = false)
     private StatusCofrinho status;
 
+    @Version
+    @Column(nullable = false)
+    private Long versao;
+
     protected CofrinhoJpaEntity() {
     }
 
     public CofrinhoJpaEntity(UUID id, UUID usuarioId, String nome, String descricao,
                              CategoriaInvestimento categoria, BigDecimal valorMeta,
-                             BigDecimal valorAcumulado, StatusCofrinho status) {
+                             BigDecimal valorAcumulado, StatusCofrinho status, Long versao) {
         this.id = id;
         this.usuarioId = usuarioId;
         this.nome = nome;
@@ -50,6 +54,7 @@ public class CofrinhoJpaEntity {
         this.valorMeta = valorMeta;
         this.valorAcumulado = valorAcumulado;
         this.status = status;
+        this.versao = versao;
     }
 
     public UUID getId() { return id; }
@@ -60,4 +65,5 @@ public class CofrinhoJpaEntity {
     public BigDecimal getValorMeta() { return valorMeta; }
     public BigDecimal getValorAcumulado() { return valorAcumulado; }
     public StatusCofrinho getStatus() { return status; }
+    public Long getVersao() { return versao; }
 }
