@@ -42,8 +42,7 @@ class ProcessarAporteRegistradoUseCaseTest {
     private AportesProcessadosRepository aportesProcessadosRepository;
 
     private ProcessarAporteRegistradoUseCase useCase() {
-        return new ProcessarAporteRegistradoUseCase(perfilXPRepository, rankingXPRepository);
-    }
+        return new ProcessarAporteRegistradoUseCase(perfilXPRepository, rankingXPRepository, aportesProcessadosRepository);    }
 
     @Test
     void deveIniciarNovoPerfilEDarPrimeiroXpQuandoUsuarioAindaNaoTemPerfil() {
